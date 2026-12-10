@@ -105,7 +105,7 @@ pytz==2026.5
 PyYAML==6.0.3
 regex==2026.9.29
 requests==2.34.2
-rerun-sdk==0.38.1
+rerun-sdk==0.46.0
 rich==15.0.0
 safetensors==0.8.0
 scipy==1.15.3
