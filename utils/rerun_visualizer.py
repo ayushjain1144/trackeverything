@@ -346,9 +346,9 @@ def log_trajectory(
         if i >= track_len and track_len > 0:
             rerun.log(
                 f"/{entity_name}/world/camera/image/{track_name}/tracks_2d_{i-track_len}",
-                rerun.Clear(recursive=False),
+                rerun.Clear(),
             )
             rerun.log(
                 f"/{entity_name}/world/{track_name}/tracks_3d_{i-track_len}",
-                rerun.Clear(recursive=False),
+                rerun.Clear(),
             )
