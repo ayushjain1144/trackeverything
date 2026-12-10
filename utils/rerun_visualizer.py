@@ -30,20 +30,18 @@ st = ipdb.set_trace
 def setup_visualizer(
     app_name: str = "Data Visualization",
     web_port: int = 9091,
-    ws_port: int = 9878,
+    grpc_port: int = 9878,
     server_memory_limit: str = "25%",
     open_browser=False,
     serve=True,
 ) -> None:
     rerun.init(app_name, spawn=False, recording_id="rerun_visualizer")
     if serve:
-        rerun.serve(
-            open_browser=open_browser,
-            web_port=web_port,
-            ws_port=ws_port,
-            default_blueprint=None,
-            recording=None,
-            server_memory_limit=server_memory_limit,
+        server_uri = rerun.serve_grpc(
+            grpc_port=grpc_port, server_memory_limit=server_memory_limit
+        )
+        rerun.serve_web_viewer(
+            web_port=web_port, open_browser=open_browser, connect_to=server_uri
         )
 
 
