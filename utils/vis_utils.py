@@ -1676,7 +1676,7 @@ def _log_flat_tracks_rerun(
                 rerun.Points3D(pts, colors=col, radii=static_radius),
             )
         else:
-            rerun.log(static_path, rerun.Clear(recursive=False))
+            rerun.log(static_path, rerun.Clear())
 
         # --- Dynamic points at time t.
         dm = point_active & dyn_np[:, t]
@@ -1692,7 +1692,7 @@ def _log_flat_tracks_rerun(
                 rerun.Points3D(pts, colors=col, radii=dynamic_radius),
             )
         else:
-            rerun.log(dynamic_path, rerun.Clear(recursive=False))
+            rerun.log(dynamic_path, rerun.Clear())
 
         # --- Dynamic trails: last trail_len positions per dynamic point.
         if trail_len > 1 and t > 0:
@@ -1723,10 +1723,10 @@ def _log_flat_tracks_rerun(
                     ),
                 )
             else:
-                rerun.log(trails_path, rerun.Clear(recursive=False))
+                rerun.log(trails_path, rerun.Clear())
         elif t == 0:
             # Ensure any stale trails from previous runs are cleared.
-            rerun.log(trails_path, rerun.Clear(recursive=False))
+            rerun.log(trails_path, rerun.Clear())
 
 
 @torch.no_grad()
@@ -2228,13 +2228,13 @@ def _log_flat_2d_tracks_video_rerun(
                         rerun.log(te, strips_arch)
                 else:
                     for te in trails_entities:
-                        rerun.log(te, rerun.Clear(recursive=False))
+                        rerun.log(te, rerun.Clear())
             else:
                 for te in trails_entities:
-                    rerun.log(te, rerun.Clear(recursive=False))
+                    rerun.log(te, rerun.Clear())
         elif draw_trails and t == 0:
             for te in trails_entities:
-                rerun.log(te, rerun.Clear(recursive=False))
+                rerun.log(te, rerun.Clear())
 
 
 @torch.no_grad()
@@ -3280,7 +3280,7 @@ def log_query_3d_tracks_rerun(
                     rerun.LineStrips3D(strips, colors=colors, radii=trail_radius),
                 )
             elif t == 0:
-                rerun.log(trails_path, rerun.Clear(recursive=False))
+                rerun.log(trails_path, rerun.Clear())
             continue
 
         birth_ok = t >= query_birth_steps_np
@@ -3295,7 +3295,7 @@ def log_query_3d_tracks_rerun(
                 ),
             )
         else:
-            rerun.log(pts_path, rerun.Clear(recursive=False))
+            rerun.log(pts_path, rerun.Clear())
 
         if trail_len > 1 and t > 0:
             t0 = max(0, t - trail_len + 1)
@@ -3319,9 +3319,9 @@ def log_query_3d_tracks_rerun(
                     ),
                 )
             else:
-                rerun.log(trails_path, rerun.Clear(recursive=False))
+                rerun.log(trails_path, rerun.Clear())
         elif t == 0:
-            rerun.log(trails_path, rerun.Clear(recursive=False))
+            rerun.log(trails_path, rerun.Clear())
 
 
         
